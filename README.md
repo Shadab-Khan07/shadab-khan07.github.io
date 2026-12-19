@@ -1,4 +1,4 @@
-# Shadab Khan | Professional Portfolio
+# Shadab Khan | Portfolio
 
 Welcome to my personal portfolio, showcasing my work in Data Analytics, Data Science, and Business Analytics.
 
