@@ -325,6 +325,154 @@
   hero.addEventListener("pointerleave", resetTiles);
   resize();
   updateMotion();
+  // Flagship project. Display only published metrics and two synthetic profiles.
+  function initChurnClock(cc) {
+    const winner = cc.models.reduce((a, b) => (a.validation < b.validation ? a : b));
+    const fixed = (n) => n.toFixed(4);
+    const count = (n) => Math.round(n).toLocaleString("en-US");
+    const pct = (p) => (100 * p).toFixed(1) + "%";
+    const metrics = [
+      [cc.customers, "Subscribers", count],
+      [winner.c, "Test C-index", fixed],
+      [winner.ibs, "Test IBS", fixed],
+    ];
+    $("#cc-numbers").innerHTML = metrics
+      .map(
+        ([value, label, fmt]) =>
+          "<div><dt>" +
+          label +
+          '</dt><dd><span aria-hidden="true">' +
+          fmt(value) +
+          '</span><span class="cc-sr">' +
+          fmt(value) +
+          "</span></dd></div>",
+      )
+      .join("");
+    $("#cc-score").textContent = "C-index " + fixed(cc.demoC);
+    function connect(parent) {
+      parent.querySelectorAll("[data-cc-url]").forEach((el) => (el.href = cc[el.dataset.ccUrl]));
+      parent.querySelectorAll("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon)));
+    }
+    connect($("#churnclock"));
+
+    const tenure = $("#cc-tenure"),
+      paths = $("#cc-curves"),
+      cursor = $(".cc-cursor");
+    const horizons = all(".cc-days button");
+    let days = 30;
+    function draw() {
+      paths.innerHTML = cc.curves[tenure.value]
+        .map((series, i) => {
+          const d =
+            "M0 0" +
+            series
+              .slice(1)
+              .map((v, j) => "H" + 4 * (j + 1) + "V" + (180 * (1 - v)).toFixed(3))
+              .join("");
+          return (
+            '<path d="' +
+            d +
+            'V180H0Z" fill="url(#cc-' +
+            (i ? "peach" : "mint") +
+            ')" /><path class="cc-line" d="' +
+            d +
+            '" stroke="' +
+            (i ? "#ffb471" : "#49e7cf") +
+            '" fill="none" stroke-width="2.3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'
+          );
+        })
+        .join("");
+      updateForecast();
+    }
+    function updateForecast() {
+      const series = cc.curves[tenure.value];
+      horizons.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.day) === days)));
+      cursor.style.left = (days / 120) * 100 + "%";
+      const rows = series
+        .map((s, i) => {
+          const risk = 1 - s[days];
+          cursor.children[i].style.top = risk * 100 + "%";
+          return "<span><i></i>Auto-renew " + (i ? "off" : "on") + "<b>" + pct(risk) + "</b></span>";
+        })
+        .join("");
+      $("#cc-risks").innerHTML = "<strong>" + days + "-day churn risk</strong>" + rows;
+    }
+    draw();
+    horizons.forEach(
+      (b) =>
+        (b.onclick = () => {
+          days = Number(b.dataset.day);
+          updateForecast();
+        }),
+    );
+    tenure.onchange = draw;
+    $("#cc-explore").onclick = () => {
+      const story = $("#story");
+      story.replaceChildren($("#cc-details").content.cloneNode(true));
+      connect(story);
+      $("#cc-demo-info").textContent =
+        "The live app uses " +
+        count(cc.demoStarts) +
+        " simulated subscription starts. Its test C-index is " +
+        fixed(cc.demoC) +
+        ". The KKBox results below come from a separate research study.";
+      $("#cc-before").textContent = pct(1 - cc.curves[0][1][30]);
+      $("#cc-after").textContent = pct(1 - cc.curves[90][1][30]);
+      $("#cc-stack").innerHTML = tags(cc.tools);
+      $("#cc-rows").innerHTML = cc.models
+        .map(
+          (m) =>
+            "<tr" +
+            (m === winner ? ' class="cc-winner"' : "") +
+            '><th scope="row">' +
+            escape(m.name) +
+            "</th><td>" +
+            fixed(m.validation) +
+            "</td><td>" +
+            fixed(m.ibs) +
+            "</td><td>" +
+            fixed(m.c) +
+            "</td></tr>",
+        )
+        .join("");
+      $("#cc-pages").innerHTML = cc.pages
+        .map(([title, text]) => "<li><strong>" + escape(title) + "</strong> " + escape(text) + "</li>")
+        .join("");
+      study.showModal();
+      study.scrollTop = 0;
+    };
+
+    // Start once when in view. Leave final values in place when motion is off.
+    const counters = all("#cc-numbers [aria-hidden]");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (!document.body.classList.contains("animate")) return;
+        const svg = $(".cc-chart svg");
+        const start = performance.now();
+        const run = (time) => {
+          const t = document.body.classList.contains("animate")
+            ? Math.min(1, Math.max(0, (time - start) / 1000))
+            : 1;
+          // Reveal the lines and marker together, including on slower displays.
+          const progress = 1 - (1 - t) ** 2;
+          svg.style.clipPath = t === 1 ? "" : "inset(-5% " + (98 - 100 * progress) + "% -5% -2%)";
+          cursor.style.opacity = t === 1 ? "" : String(Math.max(0, Math.min(1, (progress - days / 120) * 6)));
+          counters.forEach((el, i) => {
+            const [value, , fmt] = metrics[i];
+            el.textContent = fmt(value * (1 - (1 - t) ** 3));
+          });
+          if (t < 1) requestAnimationFrame(run);
+        };
+        requestAnimationFrame(run);
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe($("#churnclock"));
+  }
+  initChurnClock(data.churnclock);
+
   const reveal = new IntersectionObserver(
     (entries) =>
       entries.forEach((entry) => {

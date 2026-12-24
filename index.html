@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#030816">
   <title>Shadab Khan | Data Analytics, Data Science & Business Analysis</title>
-  <meta name="description" content="Explore Shadab Khan’s data portfolio. See Python forecasting, Power BI reporting, and analysis of agricultural yields and healthcare demand in three detailed case studies.">
+  <meta name="description" content="Explore Shadab Khan’s ChurnClock retention app and three data case studies on energy, agriculture and healthcare.">
   <link rel="canonical" href="https://shadab-khan07.github.io/">
   <meta property="og:title" content="Shadab Khan | Data portfolio">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Three data case studies covering energy demand, farm performance and healthcare.">
+  <meta property="og:description" content="Four data projects covering subscriber churn, energy demand, farm performance and healthcare.">
   <meta property="og:url" content="https://shadab-khan07.github.io/">
   <meta property="og:image" content="https://shadab-khan07.github.io/assets/shadab.webp">
   <link rel="icon" href="assets/sk.svg">
   <link rel="preload" href="assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shadab Khan","url":"https://shadab-khan07.github.io/","sameAs":["https://github.com/Shadab-Khan07","https://www.linkedin.com/in/shadab-khan-9a2aa0382/"],"knowsAbout":["Data analysis","Python","SQL","Power BI","Forecasting"]}</script>
-  <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=cc1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shadab Khan","url":"https://shadab-khan07.github.io/","sameAs":["https://github.com/Shadab-Khan07","https://www.linkedin.com/in/shadab-khan-9a2aa0382/"],"knowsAbout":["Data analysis","Python","SQL","Power BI","Forecasting","Survival analysis"]}</script>
+  <script defer src="data.js?v=cc1"></script>
+  <script defer src="app.js?v=cc1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -98,8 +98,60 @@
     <div class="heading"><div><p class="kicker">Selected work</p><h2>Featured projects</h2></div>
       <a class="textlink" data-to="github" href="https://github.com/Shadab-Khan07" target="_blank" rel="noopener">All repositories <i data-icon="external"></i></a>
     </div>
+    <article id="churnclock" aria-labelledby="cc-name">
+      <div class="cc-copy">
+        <p class="cc-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 1.1 7L12 18l-6.1 3.4L7 14.4l-5-5 7-1Z"/></svg> Flagship project</p>
+        <h3 id="cc-name">
+          <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M34 10a17 17 0 1 0 1 20"/><path d="M21 10v11l8 4" stroke="#effbff"/><path d="M36 16h3m-4 5h6"/></svg>
+          <span>Churn<span>Clock</span></span>
+        </h3>
+        <p class="cc-subtitle">Customer Retention Intelligence System</p>
+        <p class="cc-summary">I used survival analysis to estimate when subscribers might leave, prioritize outreach and quantify revenue at risk.</p>
+        <div class="cc-research">
+          <h4>KKBox research <span>Real subscribers</span></h4>
+          <dl id="cc-numbers"></dl>
+        </div>
+        <div class="cc-actions">
+          <a class="btn primary" data-cc-url="live" href="https://churnclock-r2xfbafpq6kne9gsaklfxm.streamlit.app/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.9l13 7.5a1 1 0 0 1 0 1.8l-13 7.5a1 1 0 0 1-1.5-.9z" fill="currentColor"/></svg>Live Demo
+          </a>
+          <a class="btn" data-cc-url="source" href="https://github.com/Shadab-Khan07/ChurnClock" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>Source Code</a>
+          <button class="textlink" id="cc-explore" aria-haspopup="dialog">Explore Project <i data-icon="external"></i></button>
+        </div>
+      </div>
+      <figure class="cc-plot" aria-label="ChurnClock synthetic survival estimates">
+        <figcaption><span>Synthetic demo</span> <span id="cc-score"></span></figcaption>
+        <div class="cc-controls">
+          <h4>Subscriber survival</h4>
+          <div role="group" class="cc-days" aria-label="Days ahead">
+            <button aria-label="30 days" aria-pressed="true" data-day="30">30d</button>
+            <button aria-label="60 days" aria-pressed="false" data-day="60">60d</button>
+            <button aria-label="90 days" aria-pressed="false" data-day="90">90d</button>
+          </div>
+        </div>
+        <p class="cc-context">30-day plan · Amount paid 149 (source units)</p>
+        <div class="cc-chart" aria-hidden="true">
+          <div class="cc-y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+          <svg viewBox="0 0 480 180" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="cc-mint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#37edcc" stop-opacity=".21"/><stop offset="1" stop-color="#0babc3" stop-opacity="0"/></linearGradient>
+              <linearGradient id="cc-peach" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffb764" stop-opacity=".19"/><stop offset="1" stop-color="#f87a2b" stop-opacity=".01"/></linearGradient>
+            </defs>
+            <path stroke="#9cbde232" stroke-dasharray="3 4" d="M0 0H480 M0 45H480 M0 90H480 M0 135H480 M0 180H480 M0 0V180 M120 0V180 M240 0V180 M360 0V180 M480 0V180"/>
+            <g id="cc-curves"></g>
+          </svg>
+          <div class="cc-cursor"><i></i><i></i></div>
+          <div class="cc-x"><span>0</span><span>30</span><span>60</span><span>90</span><span>120d</span></div>
+        </div>
+        <div class="cc-forecast">
+          <label for="cc-tenure">Forecast from</label>
+          <select id="cc-tenure"><option value="0">Signup</option><option value="30">Day 30</option><option value="90">Day 90</option></select>
+        </div>
+        <div id="cc-risks" role="status" aria-atomic="true"></div>
+      </figure>
+    </article>
     <div class="cards" id="cases"></div>
-    <noscript>Enable JavaScript to explore all three case studies, or open the repositories above for the reports and notebooks.</noscript>
+    <noscript><style>.cc-plot,.cc-research,#cc-explore{display:none}#churnclock{display:block}</style>Enable JavaScript to explore all four case studies, or open the repositories above for the reports and notebooks.</noscript>
   </section>
   <section id="about" class="band"><div class="wrap block split">
     <div>
@@ -131,6 +183,55 @@
   </section>
 </main>
 <footer><div class="wrap"><span>© Shadab Khan</span><a href="#home">Back to top <i data-icon="up"></i></a></div></footer>
+<template id="cc-details">
+  <div class="cc-study">
+    <p class="cc-flag">Customer Retention Intelligence System</p>
+    <h2 id="caseTitle">ChurnClock</h2>
+    <p class="question">Who should get a renewal reminder this month?</p>
+    <p>A retention team has limited time for outreach. I built ChurnClock to estimate the chance of leaving within 30, 60 or 90 days, based on how long each subscriber has already stayed.</p>
+    <div class="cc-actions">
+      <a class="btn primary" target="_blank" rel="noopener noreferrer" data-cc-url="live">Live Demo <i data-icon="external"></i></a>
+      <a class="btn" target="_blank" rel="noopener noreferrer" data-cc-url="source"><i data-icon="github"></i>Source Code</a>
+    </div>
+    <figure class="cc-screen">
+      <a data-cc-url="live" target="_blank" rel="noopener noreferrer">
+        <img src="assets/churnclock.jpg" alt="Open the ChurnClock demo. Its executive dashboard compares subscriber survival and 30-day risk across simulated accounts." width="1363" height="936" decoding="async">
+      </a>
+      <figcaption>Executive overview from the live app · Synthetic data</figcaption>
+    </figure>
+    <div class="cc-note">
+      <strong>Try it with synthetic data</strong>
+      <p id="cc-demo-info"></p>
+      <p>In Customer risk predictor, choose a 30-day plan, 149 paid and auto-renew off. Change tenure from 0 to 90 days. The next 30-day risk changes from <b id="cc-before"></b> to <b id="cc-after"></b> because the second estimate applies only to subscribers still active on day 90.</p>
+    </div>
+    <h3>How I modeled churn</h3>
+    <p>I studied the first observed subscription for each of 100,000 KKBox customers. Churn meant a subscription expired and the customer did not renew within 30 days. I recorded 67,870 events. For the other 32,130 people, I used the time they were observed without assuming they would stay forever. This is called right censoring.</p>
+    <p>I grouped subscribers by initial plan length, amount paid and auto-renew status. I combined rare profiles into broader plan groups and excluded cancellation flags to reduce the risk of using future information.</p>
+    <p>For a customer still active on day <i>t</i>, the probability of leaving within the next <i>h</i> days is <strong>1 − S(t + h) / S(t)</strong>. Here, S is the estimated probability of remaining subscribed. I report median remaining time only when the conditional curve reaches 50% within the supported period.</p>
+    <h3>KKBox research results</h3>
+    <p>I trained four models on 70,000 customers and chose the one with the lowest integrated Brier score (IBS) on 15,000 validation customers. I reserved the remaining 15,000 customers for testing.</p>
+    <table class="cc-models">
+      <caption>Estimates at signup · Real KKBox data</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Validation<br>IBS ↓</th><th scope="col">Test<br>IBS ↓</th><th scope="col">Test<br>C-index ↑</th></tr></thead>
+      <tbody id="cc-rows"></tbody>
+    </table>
+    <p>The C-index measures how well 90-day risk ranks comparable subscribers by churn timing. Higher is better. IBS measures probability error across days 1–90, adjusting for censoring. Lower is better.</p>
+    <p>Segment Kaplan–Meier performed best. Separate curves let each group have its own renewal pattern. The Cox proportional hazards checks flagged several terms whose effects varied over time.</p>
+    <h3>Where the model struggles</h3>
+    <p>The test C-index fell to <strong>0.7243</strong> among paid 30-day plans. Accounts in the same group with equal tenure share a prediction. The study used random splits within one historical sample. Performance on a future cohort or a different subscription business remains untested.</p>
+    <h3>Inside the six-page application</h3>
+    <ol id="cc-pages"></ol>
+    <h3>How a retention team could use it</h3>
+    <p>Rank accounts by 30-day risk and estimate one month of exposure by multiplying each probability by an assumed monthly value. Use this list to test reminders against a control group. Only a measured increase in retained revenue would establish that outreach worked.</p>
+    <h3>Technology</h3>
+    <div id="cc-stack"></div>
+    <p>SQLite supported the original exploratory analysis. Python handles offline fitting and evaluation. Streamlit and Plotly display predictions from a pre-fitted synthetic model in the public app.</p>
+    <div class="cc-actions">
+      <a class="btn primary" data-cc-url="live" target="_blank" rel="noopener noreferrer">Live Demo <i data-icon="external"></i></a>
+      <a class="btn" data-cc-url="source" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>Source Code</a>
+    </div>
+  </div>
+</template>
 <dialog id="study" aria-labelledby="caseTitle">
   <div class="dialog-top"><strong>Project case study</strong><button aria-label="Close case study" autofocus><i data-icon="close"></i></button></div>
   <div id="story"></div>
